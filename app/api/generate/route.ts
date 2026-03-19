@@ -4,7 +4,7 @@ import { generateVintageImage } from "@/lib/replicate";
 
 export async function POST(req: NextRequest) {
   try {
-    const { sceneId, message, walletAddress } = await req.json();
+    const { sceneId, message, walletAddress, txSignature } = await req.json();
 
     if (!sceneId || !message || !walletAddress) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
@@ -15,8 +15,15 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Invalid scene" }, { status: 400 });
     }
 
-    // TODO Task 7: verify token payment before generating
-    // For hackathon demo, payment verification is mocked here
+    const verifyRes = await fetch(`${process.env.NEXT_PUBLIC_APP_URL}/api/payment/verify`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ txSignature, walletAddress }),
+    });
+    const { verified } = await verifyRes.json();
+    if (!verified) {
+      return NextResponse.json({ error: "Payment not verified" }, { status: 402 });
+    }
 
     const styleFrameUrl = `${process.env.NEXT_PUBLIC_APP_URL}${scene.styleFrameUrl}`;
     const imageUrl = await generateVintageImage({
