@@ -16,6 +16,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "RetroReel",
   description: "Vintage Hollywood art, powered by your token.",
+  openGraph: {
+    title: "RetroReel",
+    description: "Pay in token. Generate iconic vintage Hollywood art.",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function RootLayout({

@@ -6,6 +6,14 @@ import { SceneSelector } from "@/components/SceneSelector";
 import { MessageInput } from "@/components/MessageInput";
 import type { Scene } from "@/types";
 
+function Spinner() {
+  return (
+    <span
+      className="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"
+    />
+  );
+}
+
 export default function CreatePage() {
   const { authenticated, user } = usePrivy();
   const [scene, setScene] = useState<Scene | null>(null);
@@ -63,11 +71,21 @@ export default function CreatePage() {
               className="w-full bg-white text-black py-4 text-lg font-semibold tracking-widest uppercase disabled:opacity-30 hover:bg-gray-200 transition"
             >
               {status === "idle" && "Generate — Pay in Token"}
-              {status === "paying" && "Processing Payment..."}
-              {status === "generating" && "Generating Art..."}
+              {(status === "paying" || status === "generating") && (
+                <span className="flex items-center gap-2 justify-center">
+                  <Spinner />
+                  {status === "paying" ? "Processing Payment..." : "Generating Art..."}
+                </span>
+              )}
               {status === "done" && "Done!"}
               {status === "error" && "Error — Try Again"}
             </button>
+
+            {status === "error" && (
+              <p className="text-red-400 text-sm text-center">
+                Something went wrong. Check your wallet connection and try again.
+              </p>
+            )}
 
             {resultUrl && (
               <div className="space-y-4">
