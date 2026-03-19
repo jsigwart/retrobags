@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Image from "next/image";
 import { usePrivy } from "@privy-io/react-auth";
 import { WalletButton } from "@/components/WalletButton";
 import { SceneSelector } from "@/components/SceneSelector";
@@ -51,7 +52,7 @@ export default function CreatePage() {
     <main className="min-h-screen bg-black text-white px-4 py-12">
       <div className="max-w-xl mx-auto space-y-10">
         <div className="flex items-center justify-between">
-          <h1 className="text-3xl font-bold font-serif">RetroReel</h1>
+          <Image src="/retroreellogo.png" alt="RetroReel" width={80} height={80} />
           <WalletButton />
         </div>
 

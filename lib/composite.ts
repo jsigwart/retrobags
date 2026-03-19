@@ -1,4 +1,5 @@
 import { createCanvas, loadImage } from "canvas";
+import path from "path";
 
 export async function compositeWithTypography({
   imageUrl,
@@ -56,6 +57,22 @@ export async function compositeWithTypography({
     ctx.textAlign = "right";
     ctx.textBaseline = "alphabetic";
     ctx.fillText(`$${tokenTicker}`, width - 20, textY - fontSize - 8);
+  }
+
+  // Logo watermark — top right, blended so black background disappears
+  try {
+    const logoPath = path.join(process.cwd(), "public", "retroreellogo.png");
+    const logo = await loadImage(logoPath);
+    const logoSize = Math.floor(width * 0.15);
+    const margin = Math.floor(width * 0.02);
+    ctx.shadowBlur = 0;
+    ctx.globalCompositeOperation = "screen"; // black in logo becomes transparent
+    ctx.globalAlpha = 0.7;
+    ctx.drawImage(logo, width - logoSize - margin, margin, logoSize, logoSize);
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-over";
+  } catch {
+    // Logo not found — skip silently
   }
 
   const buffer = canvas.toBuffer("image/jpeg", { quality: 0.92 });

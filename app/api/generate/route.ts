@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
 
     const imageUrl = await generateVintageImage({
       styleImageUrl: scene.styleFrameUrl,
-      prompt: `${scene.mood} vintage Hollywood film still, ${scene.title}, cinematic scene`,
+      prompt: `${scene.mood} vintage Hollywood film still, cinematic scene, no text, no words, no letters, no titles`,
     });
 
     const compositeUrl = await compositeWithTypography({
