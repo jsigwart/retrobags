@@ -27,7 +27,7 @@ export default function CreatePage() {
     if (!canGenerate) return;
     setStatus("paying");
     try {
-      // Payment + generation — wired up in Task 6
+      setStatus("generating");
       const res = await fetch("/api/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -35,6 +35,7 @@ export default function CreatePage() {
           sceneId: scene.id,
           message: message.trim(),
           walletAddress: user?.wallet?.address,
+          txSignature: "demo",
         }),
       });
       if (!res.ok) throw new Error("Generation failed");

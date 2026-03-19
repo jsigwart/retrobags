@@ -26,10 +26,9 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Payment not verified" }, { status: 402 });
     }
 
-    const styleFrameUrl = `${process.env.NEXT_PUBLIC_APP_URL}${scene.styleFrameUrl}`;
     const imageUrl = await generateVintageImage({
-      styleImageUrl: styleFrameUrl,
-      prompt: `dramatic scene, the text "${message}" displayed as a title card`,
+      styleImageUrl: scene.styleFrameUrl,
+      prompt: `${scene.mood} vintage Hollywood film still, ${scene.title}, cinematic scene`,
     });
 
     const compositeUrl = await compositeWithTypography({
