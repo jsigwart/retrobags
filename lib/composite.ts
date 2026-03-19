@@ -1,5 +1,5 @@
 import { createCanvas, loadImage } from "canvas";
-import { uploadToS3 } from "./s3";
+import { uploadImage } from "./storage";
 
 export async function compositeWithTypography({
   imageUrl,
@@ -45,6 +45,6 @@ export async function compositeWithTypography({
   }
 
   const buffer = canvas.toBuffer("image/jpeg", { quality: 0.92 });
-  const key = `composites/${Date.now()}-${Math.random().toString(36).slice(2)}.jpg`;
-  return uploadToS3(buffer, key);
+  const filename = `composites/${Date.now()}-${Math.random().toString(36).slice(2)}.jpg`;
+  return uploadImage(buffer, filename);
 }
