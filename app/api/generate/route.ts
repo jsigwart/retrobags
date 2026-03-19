@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { SCENES } from "@/data/scenes";
 import { generateVintageImage } from "@/lib/replicate";
+import { compositeWithTypography } from "@/lib/composite";
 
 export async function POST(req: NextRequest) {
   try {
@@ -31,9 +32,12 @@ export async function POST(req: NextRequest) {
       prompt: `dramatic scene, the text "${message}" displayed as a title card`,
     });
 
-    // TODO Task 8: composite typography overlay
-    // For now return the raw generated image
-    return NextResponse.json({ compositeUrl: imageUrl });
+    const compositeUrl = await compositeWithTypography({
+      imageUrl,
+      message,
+      tokenTicker: "BAGS",
+    });
+    return NextResponse.json({ compositeUrl });
   } catch (err) {
     console.error("Generation error:", err);
     return NextResponse.json({ error: "Generation failed" }, { status: 500 });
